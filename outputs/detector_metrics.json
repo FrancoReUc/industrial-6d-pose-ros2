@@ -1,0 +1,433 @@
+{
+  "environment": {
+    "gpu": "NVIDIA GeForce RTX 4070 SUPER",
+    "torch": "2.11.0+cu128",
+    "onnxruntime": "1.32.0",
+    "python": "3.12.16",
+    "cpu_count": 24,
+    "tf32": false
+  },
+  "model": {
+    "input_shape": [
+      1,
+      3,
+      480,
+      640
+    ],
+    "stride": 4,
+    "opset": 17,
+    "parameters": 11768648,
+    "onnx_bytes": 47068804,
+    "epoch": 80,
+    "val_map50": 0.9918301360444436,
+    "val_map50_95": 0.9330187556926632
+  },
+  "dataset": {
+    "test_images": 200,
+    "test_objects": 599,
+    "test_distractors": 291
+  },
+  "timing_scope": "batch 1, network only, host array in to host arrays out",
+  "accuracy": {
+    "per_class": {
+      "l_bracket": {
+        "ap50": 0.9899009900990099,
+        "ap50_95": 0.913385401821512,
+        "instances": 148
+      },
+      "flanged_collar": {
+        "ap50": 1.0,
+        "ap50_95": 0.9613135856248178,
+        "instances": 147
+      },
+      "t_slot_block": {
+        "ap50": 0.9944101354788332,
+        "ap50_95": 0.9147885391630195,
+        "instances": 152
+      },
+      "hex_nut": {
+        "ap50": 0.9894583502303493,
+        "ap50_95": 0.9037355382755916,
+        "instances": 152
+      }
+    },
+    "map50": 0.9934423689520482,
+    "map50_95": 0.9233057662212352
+  },
+  "operating_point": {
+    "threshold": 0.46,
+    "precision": 0.9915397631133672,
+    "recall": 0.9782971619365609,
+    "f1": 0.984873949579832,
+    "true_positives": 586,
+    "false_positives": 5,
+    "false_negatives": 13
+  },
+  "operating_point_per_iou75": {
+    "threshold": 0.46,
+    "precision": 0.9864636209813875,
+    "recall": 0.9732888146911519,
+    "f1": 0.9798319327731093,
+    "true_positives": 583,
+    "false_positives": 8,
+    "false_negatives": 16
+  },
+  "distractors": {
+    "distractors": 291,
+    "false_positive_detections": 2,
+    "fooled_distractors": 2,
+    "rate_per_distractor": 0.006872852233676976,
+    "share_of_detections": 0.00338409475465313,
+    "detections": 591
+  },
+  "backends": {
+    "pytorch_cuda": {
+      "name": "PyTorch CUDA (FP32)",
+      "parity": {
+        "max_abs_diff": 0.0,
+        "heatmap_logits": 0.0,
+        "distances_stride_units": 0.0,
+        "class_scores": 0.0,
+        "map50_difference": 0.0,
+        "map50_95_difference": 0.0
+      },
+      "accuracy": {
+        "per_class": {
+          "l_bracket": {
+            "ap50": 0.9899009900990099,
+            "ap50_95": 0.913385401821512,
+            "instances": 148
+          },
+          "flanged_collar": {
+            "ap50": 1.0,
+            "ap50_95": 0.9613135856248178,
+            "instances": 147
+          },
+          "t_slot_block": {
+            "ap50": 0.9944101354788332,
+            "ap50_95": 0.9147885391630195,
+            "instances": 152
+          },
+          "hex_nut": {
+            "ap50": 0.9894583502303493,
+            "ap50_95": 0.9037355382755916,
+            "instances": 152
+          }
+        },
+        "map50": 0.9934423689520482,
+        "map50_95": 0.9233057662212352
+      },
+      "operating_point": {
+        "threshold": 0.46,
+        "precision": 0.9915397631133672,
+        "recall": 0.9782971619365609,
+        "f1": 0.984873949579832,
+        "true_positives": 586,
+        "false_positives": 5,
+        "false_negatives": 13
+      },
+      "distractors": {
+        "distractors": 291,
+        "false_positive_detections": 2,
+        "fooled_distractors": 2,
+        "rate_per_distractor": 0.006872852233676976,
+        "share_of_detections": 0.00338409475465313,
+        "detections": 591
+      },
+      "latency": {
+        "median_ms": 3.4284055000171065,
+        "p95_ms": 4.132563500388641,
+        "mean_ms": 3.4818469840975013,
+        "fps": 291.68078279976226,
+        "iterations": 500,
+        "warmup": 50
+      }
+    },
+    "ort_cpu": {
+      "name": "ONNX Runtime CPU (FP32)",
+      "nodes_by_provider": {
+        "CPUExecutionProvider": 41
+      },
+      "parity": {
+        "max_abs_diff": 0.00010395050048828125,
+        "heatmap_logits": 3.0040740966796875e-05,
+        "distances_stride_units": 0.00010395050048828125,
+        "class_scores": 4.6193599700927734e-06,
+        "map50_difference": 0.0,
+        "map50_95_difference": 0.0
+      },
+      "accuracy": {
+        "per_class": {
+          "l_bracket": {
+            "ap50": 0.9899009900990099,
+            "ap50_95": 0.913385401821512,
+            "instances": 148
+          },
+          "flanged_collar": {
+            "ap50": 1.0,
+            "ap50_95": 0.9613135856248178,
+            "instances": 147
+          },
+          "t_slot_block": {
+            "ap50": 0.9944101354788332,
+            "ap50_95": 0.9147885391630195,
+            "instances": 152
+          },
+          "hex_nut": {
+            "ap50": 0.9894583502303493,
+            "ap50_95": 0.9037355382755916,
+            "instances": 152
+          }
+        },
+        "map50": 0.9934423689520482,
+        "map50_95": 0.9233057662212352
+      },
+      "operating_point": {
+        "threshold": 0.46,
+        "precision": 0.9915397631133672,
+        "recall": 0.9782971619365609,
+        "f1": 0.984873949579832,
+        "true_positives": 586,
+        "false_positives": 5,
+        "false_negatives": 13
+      },
+      "distractors": {
+        "distractors": 291,
+        "false_positive_detections": 2,
+        "fooled_distractors": 2,
+        "rate_per_distractor": 0.006872852233676976,
+        "share_of_detections": 0.00338409475465313,
+        "detections": 591
+      },
+      "latency": {
+        "median_ms": 46.19741649912612,
+        "p95_ms": 60.87654334860416,
+        "mean_ms": 47.23434300997906,
+        "fps": 21.646232100856032,
+        "iterations": 500,
+        "warmup": 50
+      }
+    },
+    "ort_cuda": {
+      "name": "ONNX Runtime CUDA (FP32)",
+      "nodes_by_provider": {
+        "CUDAExecutionProvider": 73
+      },
+      "parity": {
+        "max_abs_diff": 0.000110626220703125,
+        "heatmap_logits": 3.4332275390625e-05,
+        "distances_stride_units": 0.000110626220703125,
+        "class_scores": 3.4570693969726562e-06,
+        "map50_difference": 0.0,
+        "map50_95_difference": 0.0
+      },
+      "accuracy": {
+        "per_class": {
+          "l_bracket": {
+            "ap50": 0.9899009900990099,
+            "ap50_95": 0.913385401821512,
+            "instances": 148
+          },
+          "flanged_collar": {
+            "ap50": 1.0,
+            "ap50_95": 0.9613135856248178,
+            "instances": 147
+          },
+          "t_slot_block": {
+            "ap50": 0.9944101354788332,
+            "ap50_95": 0.9147885391630195,
+            "instances": 152
+          },
+          "hex_nut": {
+            "ap50": 0.9894583502303493,
+            "ap50_95": 0.9037355382755916,
+            "instances": 152
+          }
+        },
+        "map50": 0.9934423689520482,
+        "map50_95": 0.9233057662212352
+      },
+      "operating_point": {
+        "threshold": 0.46,
+        "precision": 0.9915397631133672,
+        "recall": 0.9782971619365609,
+        "f1": 0.984873949579832,
+        "true_positives": 586,
+        "false_positives": 5,
+        "false_negatives": 13
+      },
+      "distractors": {
+        "distractors": 291,
+        "false_positive_detections": 2,
+        "fooled_distractors": 2,
+        "rate_per_distractor": 0.006872852233676976,
+        "share_of_detections": 0.00338409475465313,
+        "detections": 591
+      },
+      "latency": {
+        "median_ms": 3.4037749992421595,
+        "p95_ms": 4.13261925077677,
+        "mean_ms": 3.4760224697747617,
+        "fps": 293.7914522031119,
+        "iterations": 500,
+        "warmup": 50
+      }
+    },
+    "ort_trt_fp32": {
+      "name": "ORT TensorRT (FP32)",
+      "trt_engine": {
+        "build_s": 13.95067842500066,
+        "cached_load_s": 0.15424902999802725
+      },
+      "nodes_by_provider": {
+        "TensorrtExecutionProvider": 1
+      },
+      "parity": {
+        "max_abs_diff": 0.0001125335693359375,
+        "heatmap_logits": 3.24249267578125e-05,
+        "distances_stride_units": 0.0001125335693359375,
+        "class_scores": 4.202127456665039e-06,
+        "map50_difference": 0.0,
+        "map50_95_difference": 0.0
+      },
+      "accuracy": {
+        "per_class": {
+          "l_bracket": {
+            "ap50": 0.9899009900990099,
+            "ap50_95": 0.913385401821512,
+            "instances": 148
+          },
+          "flanged_collar": {
+            "ap50": 1.0,
+            "ap50_95": 0.9613135856248178,
+            "instances": 147
+          },
+          "t_slot_block": {
+            "ap50": 0.9944101354788332,
+            "ap50_95": 0.9147885391630195,
+            "instances": 152
+          },
+          "hex_nut": {
+            "ap50": 0.9894583502303493,
+            "ap50_95": 0.9037355382755916,
+            "instances": 152
+          }
+        },
+        "map50": 0.9934423689520482,
+        "map50_95": 0.9233057662212352
+      },
+      "operating_point": {
+        "threshold": 0.46,
+        "precision": 0.9915397631133672,
+        "recall": 0.9782971619365609,
+        "f1": 0.984873949579832,
+        "true_positives": 586,
+        "false_positives": 5,
+        "false_negatives": 13
+      },
+      "distractors": {
+        "distractors": 291,
+        "false_positive_detections": 2,
+        "fooled_distractors": 2,
+        "rate_per_distractor": 0.006872852233676976,
+        "share_of_detections": 0.00338409475465313,
+        "detections": 591
+      },
+      "latency": {
+        "median_ms": 2.5407174998690607,
+        "p95_ms": 3.01865059955162,
+        "mean_ms": 2.64071414006321,
+        "fps": 393.58960610596665,
+        "iterations": 500,
+        "warmup": 50
+      }
+    },
+    "ort_trt_fp16": {
+      "name": "ORT TensorRT (FP16)",
+      "trt_engine": {
+        "build_s": 24.38518315300098,
+        "cached_load_s": 0.1494157989982341
+      },
+      "nodes_by_provider": {
+        "TensorrtExecutionProvider": 1
+      },
+      "parity": {
+        "max_abs_diff": 0.5305261611938477,
+        "heatmap_logits": 0.10377979278564453,
+        "distances_stride_units": 0.5305261611938477,
+        "class_scores": 0.010274678468704224,
+        "map50_difference": 1.6838418535725097e-05,
+        "map50_95_difference": -0.00024195791392545019
+      },
+      "accuracy": {
+        "per_class": {
+          "l_bracket": {
+            "ap50": 0.9899009900990099,
+            "ap50_95": 0.9135056474050207,
+            "instances": 148
+          },
+          "flanged_collar": {
+            "ap50": 1.0,
+            "ap50_95": 0.9604037319025069,
+            "instances": 147
+          },
+          "t_slot_block": {
+            "ap50": 0.9944774891529761,
+            "ap50_95": 0.9157204751767928,
+            "instances": 152
+          },
+          "hex_nut": {
+            "ap50": 0.9894583502303493,
+            "ap50_95": 0.9026253787449183,
+            "instances": 152
+          }
+        },
+        "map50": 0.9934592073705839,
+        "map50_95": 0.9230638083073097
+      },
+      "operating_point": {
+        "threshold": 0.46,
+        "precision": 0.9915397631133672,
+        "recall": 0.9782971619365609,
+        "f1": 0.984873949579832,
+        "true_positives": 586,
+        "false_positives": 5,
+        "false_negatives": 13
+      },
+      "distractors": {
+        "distractors": 291,
+        "false_positive_detections": 2,
+        "fooled_distractors": 2,
+        "rate_per_distractor": 0.006872852233676976,
+        "share_of_detections": 0.00338409475465313,
+        "detections": 591
+      },
+      "latency": {
+        "median_ms": 1.3723219999519642,
+        "p95_ms": 1.730363202295847,
+        "mean_ms": 1.4396558619919233,
+        "fps": 728.6919542461633,
+        "iterations": 500,
+        "warmup": 50
+      }
+    }
+  },
+  "host_processing": {
+    "preprocess": {
+      "median_ms": 0.3390104993741261,
+      "p95_ms": 0.3553414993803017,
+      "mean_ms": 0.3420111899613403,
+      "fps": 2949.761148537224,
+      "iterations": 500,
+      "warmup": 10
+    },
+    "postprocess": {
+      "median_ms": 0.8654924986331025,
+      "p95_ms": 0.8959235015936429,
+      "mean_ms": 0.8660663738774019,
+      "fps": 1155.4115160782203,
+      "iterations": 500,
+      "warmup": 10
+    }
+  }
+}
