@@ -1,0 +1,12 @@
+.cache/
+outputs/*.log
+outputs/*_brief.md
+datasets/
+checkpoints/
+ros2_ws/build/
+ros2_ws/install/
+ros2_ws/log/
+__pycache__/
+*.pyc
+.pytest_cache/
+*.engine
