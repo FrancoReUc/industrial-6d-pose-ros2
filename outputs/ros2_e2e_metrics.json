@@ -1,0 +1,73 @@
+{
+  "seeds": [
+    20000,
+    20001,
+    20002,
+    20003,
+    20004
+  ],
+  "scenes": 5,
+  "ground_truth_parts": 16,
+  "poses_received": 16,
+  "tf_transforms_verified": 16,
+  "markers_verified": 48,
+  "add_s_10_passed": 13,
+  "add_s_10_rate": 0.8125,
+  "min_pass_rate": 0.75,
+  "detector_provider": "TensorrtExecutionProvider",
+  "publish_period_s": 8.0,
+  "median_latency_ms": 6165.216404,
+  "median_compute_ms": 6162.524539002334,
+  "latency_scope": "latency is from the image stamp to reception of the PoseArray; compute is the estimator call alone",
+  "checks": {
+    "all_scenes_received": true,
+    "poses_non_empty": true,
+    "unit_quaternions": true,
+    "tf_matches_poses": true,
+    "markers_match_poses": true,
+    "pass_rate": true,
+    "no_leftover_processes": true
+  },
+  "per_scene": [
+    {
+      "seed": 20000,
+      "ground_truth_parts": 4,
+      "poses": 4,
+      "passed": 3,
+      "latency_ms": 6735.030502,
+      "compute_ms": 6400.600716002373
+    },
+    {
+      "seed": 20001,
+      "ground_truth_parts": 4,
+      "poses": 4,
+      "passed": 4,
+      "latency_ms": 7829.337033,
+      "compute_ms": 7826.569415999984
+    },
+    {
+      "seed": 20002,
+      "ground_truth_parts": 3,
+      "poses": 3,
+      "passed": 1,
+      "latency_ms": 6165.216404,
+      "compute_ms": 6162.524539002334
+    },
+    {
+      "seed": 20003,
+      "ground_truth_parts": 3,
+      "poses": 3,
+      "passed": 3,
+      "latency_ms": 4595.576457,
+      "compute_ms": 4592.828927001392
+    },
+    {
+      "seed": 20004,
+      "ground_truth_parts": 2,
+      "poses": 2,
+      "passed": 2,
+      "latency_ms": 1237.081837,
+      "compute_ms": 1234.4060520008497
+    }
+  ]
+}

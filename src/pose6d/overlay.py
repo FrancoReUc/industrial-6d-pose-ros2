@@ -46,15 +46,15 @@ def draw_axes(image, label, K, colors=AXIS_COLORS, thickness=2):
         _line(image, uv[0], end, color, thickness)
 
 
-def draw_bbox(image, label, taken):
-    """Draw the 2D box with the part name and its visibility.
+def draw_bbox(image, label, taken, text=None):
+    """Draw the 2D box with a caption, by default part name and visibility.
 
     taken holds the rectangles of earlier captions and is extended.
     """
     x1, y1, x2, y2 = label.bbox
     color = CLASS_COLORS[label.name]
     cv2.rectangle(image, (x1, y1), (x2, y2), color, 1)
-    text = f"{label.name} {100 * label.visibility:.0f}%"
+    text = text or f"{label.name} {100 * label.visibility:.0f}%"
     font, scale = cv2.FONT_HERSHEY_SIMPLEX, 0.45
     (width, height), _ = cv2.getTextSize(text, font, scale, 1)
     width, height = width + 4, height + 7

@@ -1,3 +1,6 @@
 [tool.pytest.ini_options]
 pythonpath = ["src"]
 testpaths = ["tests"]
+# A sourced ROS 2 shell puts these plugins on the path. They import lark, which
+# the project environment does not have, and no test here uses them.
+addopts = "-p no:launch_testing -p no:launch_ros"
