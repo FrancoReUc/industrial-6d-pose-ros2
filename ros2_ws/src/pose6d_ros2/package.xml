@@ -4,8 +4,8 @@
   <name>pose6d_ros2</name>
   <version>1.0.0</version>
   <description>ROS 2 nodes for 6D pose estimation of industrial parts from RGB-D images.</description>
-  <maintainer email="maintainer@example.com">pose6d maintainer</maintainer>
-  <license>Proprietary</license>
+  <maintainer email="francorequeucancial2016@gmail.com">Franco Reque</maintainer>
+  <license>MIT</license>
 
   <exec_depend>rclpy</exec_depend>
   <exec_depend>sensor_msgs</exec_depend>

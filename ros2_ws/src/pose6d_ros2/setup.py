@@ -14,10 +14,10 @@ setup(
     ],
     install_requires=["setuptools"],
     zip_safe=True,
-    maintainer="pose6d maintainer",
-    maintainer_email="maintainer@example.com",
+    maintainer="Franco Reque",
+    maintainer_email="francorequeucancial2016@gmail.com",
     description="ROS 2 nodes for 6D pose estimation of industrial parts.",
-    license="Proprietary",
+    license="MIT",
     entry_points={
         "console_scripts": [
             "scene_publisher_node = pose6d_ros2.scene_publisher_node:main",
