@@ -3,8 +3,11 @@
 The goal of this project is 6D pose estimation of industrial parts from RGB-D
 images, to be integrated with ROS 2. The current stages are a self-contained
 generator of synthetic cluttered scenes with exact ground truth, built on
-procedural CAD models and MuJoCo, and a lightweight 2D part detector that runs
-on PyTorch, ONNX Runtime and TensorRT.
+procedural CAD models and MuJoCo, a lightweight 2D part detector that runs on
+PyTorch, ONNX Runtime and TensorRT, and a point cloud pipeline that estimates
+the 6D pose of every detected part.
+
+![6D pose estimation on held-out test scenes](outputs/pose6d_demo.gif)
 
 ![Preview of four randomized scenes](outputs/scene_preview.png)
 
@@ -168,6 +171,113 @@ python scripts/eval_detector.py
 python scripts/plot_detector.py
 ```
 
+## Phase 3: 6D pose estimation
+
+`pose6d.pose_estimator.PoseEstimator` takes RGB, noisy depth and `K` and returns
+`T_cam_obj` for every detected part, with ICP fitness, inlier RMSE and per-stage
+timing. It uses no ground truth.
+
+```python
+from pose6d.pose_estimator import PoseEstimator
+
+estimator = PoseEstimator()  # TensorRT, then CUDA, then CPU for the detector
+poses, timing = estimator.estimate(rgb, depth, K)
+```
+
+### Pipeline
+
+1. The ONNX detector proposes boxes at score threshold 0.46.
+2. A tray plane is fitted to the depth image with RANSAC. In each box, points
+   near or below it are dropped, followed by statistical outlier removal and
+   DBSCAN; the cluster nearest the box center is kept.
+3. Open3D FPFH features are matched against the CAD cloud: 12 seeded RANSAC runs
+   over three feature radii (12, 20 and 30 mm) and one fast global registration.
+4. The best hypotheses are refined with point-to-plane ICP at 10, 4 and 2 mm.
+   Rotated variants of the two best (about the part axes) are screened with a
+   short ICP and the most promising are refined too.
+5. The CAD mesh is ray cast at each pose and compared with the observed depth.
+   The pose that explains the most pixels with the fewest free-space violations,
+   without sinking below the tray, wins.
+
+Registration runs from the scene cluster to the model, because every observed
+point has a counterpart on the model but not the reverse.
+
+### Benchmark
+
+100 held-out test scenes (seeds 20000 to 20099) with 301 labeled parts. Settings
+were chosen on validation seeds 10000 to 10029. A part passes if its ADD (ADD-S
+for `hex_nut`) is below the given fraction of its diameter. Missed detections
+count as failures.
+
+- **coarse**: the best FPFH + RANSAC (or FGR) hypothesis, no ICP
+- **single**: point-to-plane ICP from that one hypothesis
+- **full**: the whole pipeline
+
+| Part | Parts | Coarse @10% | Single @10% | Full @10% | Coarse @5% | Single @5% | Full @5% |
+|------|-------|-------------|-------------|-----------|------------|------------|----------|
+| `l_bracket` | 77 | 49.4 % | 62.3 % | 87.0 % | 24.7 % | 57.1 % | 85.7 % |
+| `flanged_collar` | 76 | 35.5 % | 44.7 % | 85.5 % | 15.8 % | 40.8 % | 80.3 % |
+| `t_slot_block` | 76 | 68.4 % | 72.4 % | 94.7 % | 43.4 % | 71.1 % | 93.4 % |
+| `hex_nut` | 72 | 98.6 % | 98.6 % | 100.0 % | 95.8 % | 98.6 % | 98.6 % |
+| **all** | **301** | **62.5 %** | **69.1 %** | **91.7 %** | **44.2 %** | **66.4 %** | **89.4 %** |
+
+| All parts, detected only | Coarse | Single | Full |
+|--------------------------|--------|--------|------|
+| Median translation error | 3.31 mm | 0.14 mm | 0.08 mm |
+| Median rotation error | 11.26 deg | 0.26 deg | 0.18 deg |
+| ADD(-S) below 10 % | 63.3 % | 70.0 % | 92.9 % |
+
+- ICP alone makes accurate poses more precise (@5% rises from 44.2 % to 66.4 %)
+  but cannot recover a wrong coarse rotation. Most of the gain at 10 % comes from
+  refining several hypotheses and verifying them against the depth image.
+- Rotation errors account for the symmetry of `hex_nut`.
+- Of the 25 failures at 10 %, 4 are missed detections and 21 are wrong poses.
+  3 detections matched no labeled part.
+- ADD-S for all parts, the more lenient metric, is 97.3 % at 10 % and 95.3 % at
+  5 % with the full pipeline.
+- With ground-truth boxes instead of detections the full pipeline reaches
+  89.0 %, so the detector is not what limits accuracy here. The difference comes
+  from the points each box admits.
+- The depth noise is independent per pixel, which averages out in ICP. Expect
+  larger errors than these with a real sensor.
+
+![Pass rates, translation errors and stage latency](outputs/pose6d_benchmark.png)
+
+### Latency
+
+Medians over the 100 scenes on an RTX 4070 SUPER and a 24-thread CPU. Only the
+detector runs on the GPU.
+
+| Stage | Scope | Deterministic (default) |
+|-------|-------|-------------------------|
+| Detector with pre- and postprocessing | frame | 4.4 ms |
+| Tray plane | frame | 4.1 ms |
+| Segmentation | part | 11 ms |
+| Global registration and hypothesis verification | part | 742 ms |
+| ICP, rotated variants and selection | part | 719 ms |
+| **Whole frame** (p95 6.9 s) | frame | **4.19 s** |
+
+Open3D repeats exactly only on one thread, so each part is processed that way.
+`Config(deterministic=False)` uses all threads: in one run over the same scenes
+the median frame took 1.21 s (p95 1.77 s) with 92.0 % passing at 10 %, but
+results then differ slightly between runs.
+
+![Estimated poses and 3D alignment](outputs/pose6d_preview.png)
+
+The preview shows the first four test scenes with at least three labeled parts,
+including their failures. The full results per part are in
+`outputs/pose6d_metrics.json`.
+
+### Reproducing
+
+Additionally requires `open3d`.
+
+```bash
+source scripts/env.sh
+python scripts/eval_pose6d.py
+python scripts/plot_pose6d.py
+```
+
 ## Limitations
 
 - Each part appears at most once per scene.
@@ -179,4 +289,10 @@ python scripts/plot_detector.py
 - Single-threaded generation, about one frame per second.
 - The detector is trained and tested on the same synthetic distribution, with the
   same three distractor shapes; accuracy on real images is unmeasured.
-- No pose estimation network or ROS 2 nodes yet.
+- Pose estimation is geometric, needs the CAD model of each part and has only
+  been measured on synthetic depth with the noise model above.
+- Most pose failures are rotations that fit the visible surface almost as well
+  as the true one.
+- With deterministic registration a frame takes several seconds, which is too
+  slow for closed-loop control.
+- No ROS 2 nodes yet.

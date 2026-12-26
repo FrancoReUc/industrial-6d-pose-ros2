@@ -15,10 +15,11 @@ def _line(image, start, end, color, thickness):
     cv2.line(image, p, q, color, thickness, cv2.LINE_AA, _SHIFT)
 
 
-def draw_wireframe(image, label, K, depth):
+def draw_wireframe(image, label, K, depth, color=None, thickness=1):
     """Draw the sharp CAD edges of one object that are not hidden.
 
     depth is the noise-free scene depth, used to remove hidden line segments.
+    color defaults to the class color.
     """
     part = cad.load_part(label.name)
     camera = geometry.transform_points(label.T_cam_obj, part.vertices)
@@ -33,16 +34,16 @@ def draw_wireframe(image, label, K, depth):
         seen = np.zeros(len(points), bool)
         seen[inside] = points[inside, 2] <= limit[v[inside], u[inside]]
         for i in np.nonzero(seen[:-1] & seen[1:])[0]:
-            _line(image, uv[i], uv[i + 1], CLASS_COLORS[label.name], 1)
+            _line(image, uv[i], uv[i + 1], color or CLASS_COLORS[label.name], thickness)
 
 
-def draw_axes(image, label, K):
+def draw_axes(image, label, K, colors=AXIS_COLORS, thickness=2):
     """Draw the object frame: x red, y green, z blue."""
     length = 0.4 * cad.load_part(label.name).diameter
     points = np.vstack([np.zeros(3), length * np.eye(3)])
     uv = geometry.project_points(points, K, label.T_cam_obj)
-    for end, color in zip(uv[1:], AXIS_COLORS):
-        _line(image, uv[0], end, color, 2)
+    for end, color in zip(uv[1:], colors):
+        _line(image, uv[0], end, color, thickness)
 
 
 def draw_bbox(image, label, taken):
