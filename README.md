@@ -480,3 +480,7 @@ a minute and is skipped if ROS 2 Jazzy or `colcon` is not installed.
   meanwhile are dropped except the newest, and results refer to the scene as it
   was at the image stamp.
 - There is no tracking between frames.
+
+**Keywords:** 6D pose estimation, RGB-D, industrial parts, bin picking, point
+cloud registration, FPFH, RANSAC, ICP, synthetic data, ONNX, TensorRT, ROS 2
+Jazzy.
